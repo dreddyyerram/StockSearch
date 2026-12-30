@@ -1,27 +1,54 @@
-# StockSearch
+# Stock Search
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.1.0.
+A web app for looking up stocks, following their prices and practising trades with a virtual wallet. Built with Angular, with a responsive layout for desktop and mobile.
 
-## Development server
+![Stock Search on a laptop and a phone](docs/images/overview.png)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+There is also an iOS version: [stockSearchApp](https://github.com/dreddyyerram/stockSearchApp).
 
-## Code scaffolding
+## Features
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Search** by ticker symbol, with suggestions as you type
+- **Summary** with the latest price, daily high and low, company details, peers and an hourly price chart
+- **Top news** for the company
+- **Historical charts** with candlesticks, volume, moving average and volume by price
+- **Insights** on insider sentiment, analyst recommendations and earnings surprises
+- **Watchlist** for the stocks you want to follow
+- **Portfolio** that starts with $25,000 of virtual money for buying and selling shares
 
-## Build
+## Screenshots
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### Historical charts
+![Candlestick chart with moving average, volume and volume by price](docs/images/charts.png)
 
-## Running unit tests
+### Insights
+![Insider sentiment, recommendation trends and earnings surprises](docs/images/insights.png)
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Buying shares
+<img src="docs/images/trade.png" alt="Buy window showing price, wallet balance, quantity and total" width="400">
 
-## Running end-to-end tests
+### Portfolio
+![Portfolio page with wallet balance and one holding](docs/images/portfolio.png)
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+*The four screenshots above use the sample data included in the app.*
 
-## Further help
+## Built with
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Angular 16, TypeScript, Angular Material, Bootstrap, Highcharts and RxJS. Market data comes from [Finnhub](https://finnhub.io), and the watchlist and portfolio are stored in MongoDB, both through a Node.js API.
+
+## Running it locally
+
+```bash
+npm install
+npm start
+```
+
+Then open `http://localhost:4200`.
+
+This repository holds the front end, which expects the Node.js API at `/api`. To try the app without it, set `test` and `mongoTest` to `true` in `src/app/node-api.service.ts`. The app then shows built-in sample data for Apple and keeps your portfolio in the browser.
+
+| Command | What it does |
+|---|---|
+| `npm start` | Development server |
+| `npm run build` | Production build in `dist/` |
+| `npm test` | Unit tests with Karma |
